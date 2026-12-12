@@ -12,8 +12,13 @@
   ============================================================
   SITE CONTENT: edit this block only. Everything below it is code.
   - photos: { "caption": "...", "src": "images/file.jpg" }  (no src = placeholder tile)
+  - videos go in the same lists, always muted:
+      { "caption": "...", "video": "images/clip.mp4" }                      play button
+      { "caption": "...", "video": "images/clip.mp4", "autoplay": true }    loops like a GIF
   - body: list of paragraphs
-  - ids: lowercase letters, digits, hyphens (used in share links like #p-parallax)
+  - ids: short names like "desk-piano" (used in share links like #p-desk-piano);
+    spaces and capitals are converted automatically
+  - resume "detail": one string, or a list of strings for bullet points
   ============================================================
 -->
 <script id="site-data" type="application/json">
@@ -25,10 +30,10 @@
     "My background is in manufacturing process engineering and custom sign fabrication. I also co-coach a high school robotics team. I'm applying to WPI's robotics master's program."
   ],
   "portrait": { "caption": "Portrait" },
-  "featured": ["pointing-ui", "parallax", "blade"],
+  "featured": ["differential-hardening", "parallax", "desk-piano"],
   "contact": {
-    "email": "you@example.com",
-    "linkedin": "linkedin.com/in/your-name",
+    "email": "dlanza1005@gmail.com",
+    "linkedin": "linkedin.com/in/david-lanza-j",
     "github": "github.com/your-name"
   },
   "about": [
@@ -39,45 +44,97 @@
   ],
   "resume": {
     "pdf": "resume.pdf",
+    "headline": "Mechanical Engineer",
+    "summary": "Innovative engineer with diverse experience in design, manufacturing, and process optimization. Proven ability in solving complex engineering challenges, backed by a robust blend of hands-on and analytical expertise. Career goals centered on developing cutting-edge technologies that push the boundaries of human achievement.",
+    "strengths": ["Process Engineering", "Experiment Design & Analysis", "Data Collection & Interpretation", "Programming"],
     "sections": [
       { "title": "Experience", "items": [
-        { "what": "[Title], Lanza Corp", "when": "[Year]–present", "detail": "Custom signage fabrication and installation: ADA signage, UV printing, laser engraving. [Add 2–3 results.]" },
-        { "what": "Process Engineer, [Company]", "when": "[Year]–2020", "detail": "Used production data to choose which process levers and redesigns to pursue across the line. [Add 2–3 results.]" },
-        { "what": "Robotics Coach, Salesian [School]", "when": "[Year]–present", "detail": "Co-coach the team with its founding teacher since the team started." }
+        { "what": "Head of ADAptive Signage", "org": "Sign Design & Adaptive Signage, Port Chester, NY", "when": "2020–present",
+          "detail": [
+            "Manage the complete operational spectrum, from client outreach to final product delivery, fabricating custom wholesale ADA (tactile text and braille) signage for a national market.",
+            "Interface with customers to make and execute fabrication plans that meet design intent and comply with ADA.",
+            "Root cause analysis of in-field adhesion failures, and elimination of the issue using DMAIC methodology.",
+            "Responsible for maintenance and troubleshooting procedure of a large format UV3D printer."
+          ] },
+        { "what": "Manufacturing Process Owner", "org": "Corning Inc., Painted Post, NY", "when": "2018–2020",
+          "detail": [
+            "Led multidisciplinary efforts to meet and sustain plant, cost, quality, and customer requirements for a multi-stage production process.",
+            "Responsible for day-to-day process efficacy and product quality. Owner of all standard operating procedure documentation, including defect specification and troubleshooting guides. 24-hour on-call support as needed.",
+            "Delivered rate and yield improvements month over month while accepting new products into production.",
+            "Led efforts to assess and eliminate root causes of common defects by monitoring process data, designing and conducting experiments, and seeking deep understanding of process nuances from technology owners.",
+            "Directed meetings with a team of engineers to assess and inform management of the current state of the process. Proactively identified technical and operational needs to secure sufficient plant resources.",
+            "Brainstormed, prioritized, and implemented process improvements to reduce waste and variability. Designed, conducted, and presented experiments to plant leadership to measure effects of process changes, using statistically significant experimental data."
+          ] },
+        { "what": "Engineering Subject Matter Expert", "org": "Sign Design & Adaptive Signage, Port Chester, NY", "when": "2017–2018",
+          "detail": [
+            "Supported immediate and future business needs by facilitating technical communications, performing engineering calculations, and supporting day-to-day operations.",
+            "Designed and tested a module for accurately quoting custom fabricated products.",
+            "Calculated beam deflections for custom awning structure designs.",
+            "Created a SKU system, optimized fabrication techniques, and assured ADA compliance."
+          ] },
+        { "what": "Manufacturing Engineering Co-op", "org": "E.G. Industries, Rochester, NY", "when": "Jan–Aug 2016",
+          "detail": [
+            "Manufacturing engineering and quality support for a plastic injection-molding company specializing in medical devices, automotive, and consumer products.",
+            "Carried out defect troubleshooting. Interfaced with vendors and machinists to modify secondary operations.",
+            "Created a program for SPC in Excel Visual Basic, and organized the production sample storage system.",
+            "Supported Quality Engineering in Gage R&R, test fixture design, CAPA, and machine setup and calibration."
+          ] }
+      ]},
+      { "title": "Design & Research", "items": [
+        { "what": "Technical Lead, Multidisciplinary Senior Design", "org": "Rochester Institute of Technology", "when": "2016–2017",
+          "detail": "Product development for a low-cost, portable, non-mydriatic fundus camera to detect diabetic retinopathy. Facilitated subsystem integration by managing dimensional and functional design requirements to deliver industrial design, optical, electrical, and mechanical subsystems." },
+        { "what": "Research Assistant, Discrete Microfluidics Laboratory", "org": "Rochester Institute of Technology", "when": "Jun–Dec 2014",
+          "detail": [
+            "Developed an analytical mathematical model for scientific publication, and designed experiments for model validation.",
+            "Scott-Murrell, E., Lanza, D., Schertzer, M.J. (2016). Dimensionless model for impedimetric sensing of particle laden droplets in digital microfluidic devices. Microsystem Technologies. doi:10.1007/s00542-016-3011-3",
+            "Scott-Murrell, E., Lanza, D., Schertzer, M.J. (2015). Impedimetric Feedback in Particle Laden Digital Microfluidic Devices. ICNMM 2015, San Francisco, CA."
+          ] },
+        { "what": "Research Student, Nano-Bio Interface Laboratory", "org": "Rochester Institute of Technology", "when": "Jun–Aug 2013",
+          "detail": [
+            "Measured SEM images with ImageJ and analyzed trends in carbon nanotube wall thickness for process characterization.",
+            "Golshadi, M., Maita, J., Lanza, D., Zeiger, M., Presser, V., Schrlau, M.G. (2014). Effects of synthesis parameters on carbon nanotubes manufactured by template-based chemical vapor deposition. Carbon 80:28–39."
+          ] }
       ]},
       { "title": "Education", "items": [
-        { "what": "[Degree, Major], Rochester Institute of Technology", "when": "[Year]", "detail": "" }
+        { "what": "B.S. Mechanical Engineering", "org": "Rochester Institute of Technology", "when": "2017", "detail": "" }
       ]},
-      { "title": "Skills", "items": [
-        { "what": "Software", "when": "", "detail": "Python, OpenCV, pygame, Godot / GDScript, [CAD tools]" },
-        { "what": "Fabrication", "when": "", "detail": "Laser engraving, UV printing, 3D printing, forging and heat treatment, electronics prototyping" }
+      { "title": "Technical Skills", "items": [
+        { "what": "", "org": "", "when": "", "detail": "Six Sigma Yellow Belt, MATLAB, Autodesk Fusion 360, Python, Arduino, Raspberry Pi, Tableau, Minitab, Excel and VBA, 3D printing" }
+      ]},
+      { "title": "Robotics Mentorship", "items": [
+        { "what": "FIRST Robotics Team Mentor", "org": "Teams 21428 Silver Eagles & 21429 Golden Eagles", "when": "",
+          "detail": "Co-coach and then lead coach in the first five years of the robotics club at my alma mater, introducing 5S, the engineering design process, and other engineering subjects as applicable to designing the best competition robot." },
+        { "what": "FIRST Robotics Summer Workshop", "org": "11205 Edgemont Robotics", "when": "",
+          "detail": "Co-organizer of a 6-part workshop to prepare the team for the upcoming FTC season, by introducing design concepts and building a competition robot." }
       ]}
     ]
   },
   "projects": [
     {
-      "id": "differential hardening",
+      "id": "differential-hardening",
       "title": "Differential Hardening of a Japanese-Style Blade",
-      "tagline": "differential hardening for curvature, hardness, and a visible temper line",
+      "tagline": "clay quenched blade to achieve curvature, differential hardness, and a visible hamon line",
       "tags": ["Material Science"],
       "photos": [{ "caption": "[blade photo 1]" }, { "caption": "[blade photo 2]" }],
       "chapters": [
         {
-          "title": "XXX Concept and goals",
-          "summary": "XXX Turn any wall into a large display you control by pointing at it, with no touch surface or handheld device.",
+          "title": "Why am I doing this?",
+          "summary": "One specific lecture day in Materials Science class at RIT introduced various concepts that have been applied to blade-making over the centuries. Years later, my dad got into knife-making as a hobby. I was excited to apply my studying-based knowledge to some real metal, and see if/where my understanding breaks down.",
           "body": [
-            "XXX Large projected displays are usually driven with a mouse or a presenter remote, which separates the person from what they are pointing at. The goal was a general-purpose interface where pointing at the wall is the input.",
+            "We were told about this lecture at the start of the semester. You don't want to miss the blades lecture! The professor was right about that. There were not a lot of classes in my mechanical engineering major where you learn about things that are new and completely unheard of. Heat transfer was hard and all, but we all know how heat should behave, because we have a lifetime of experience with it in the real world, and it doesn't contain much in the way of surprises. But materials don't seem to shoulder such responsibility, and manage to do a lot of unexpected things. In this case, it was the fact that a katana starts out straight, and gains its curvature from the quench. Not only that, but it curves downward toward the blade first, and then curves back up, ending with its signature shape. And not only that, but it does that for a reason that I find fascinating; the blade, exposed to the water, quenches first and turns into Martensite, which is hardened steel. It is hard because the atoms cool down so fast that they don't have time to arrange themselves in a crystal lattice, and they kinda just get locked into whatever position they fall. This doesn't leave a lot of room for.",
             "XXX Constraints: off-the-shelf webcams and a consumer projector, everything in Python, and a frame rate high enough that the cursor feels attached to the pointer. [Add your specific requirements and targets.]"
           ],
           "photos": []
         },
         {
-          "title": "XXX Stereo pointer tracking",
-          "summary": "XXX Two webcams see the pointer from different angles. Triangulating the two views gives its position and direction in 3D.",
+          "title": "LED Guitar",
+          "summary": "What if I figured out how to fit an individually addressable LED under each string and fret on a guitar, and made it light up to show the frequency spectrum of what you're playing? I could find no reason that this should be impossible, so I did it.",
           "body": [
-            "XXX Each camera detects the pointer in its own image. With both cameras calibrated, matching detections give two rays in space, and their closest point gives the pointer tip in 3D. Two points along the pointer give its direction.",
-            "XXX Intersecting that direction with the wall plane gives the spot being pointed at, which becomes the cursor. [Describe the detection method, filtering, and how you handled noise and occlusion.]"
-          ],
+            "I came up with the idea after seeing 2 specific, unrelated things: a music video where the guitar's inlay lit up, and a video of a spectrum analyzer showing on an LED matrix. All I had to do was figure out how to fit the LEDs, and what guitar to use.",
+            "There are 6 strings and 22 frets. that's 132 LEDs. My first idea was to multiplex the LEDs, addressing the row and column to control them individually. that's 6 + 22 = 28 pins. I can find a microcontroller with enough pins to handle this if i use shift registers. but what does that do to the refresh rate? and how thick do these wires REALLY need to be? because there are 28 wires that have to go from the neck to the body, and that's quite a thick channel that i would need to cut out. And the guitar neck isn't just wood, theres a metal truss bar in there... I found a used Jackson guitar that had a neck that was attached by 4 bolts, and fretboard that was a different material from the neck. I could unbolt the neck, and use a clothing iron to melt the wood glue and a paint scraper to separate the fretboard from the neck. I measured and marked the hole locations, went to the school's machine shop and got help drilling the 132 holes.",
+            "I had the LEDs, and i could prototype this part without making further changes to the guitar. I wasn't a fan of this setup, and the project went back into limbo for a while. Then I discovered neopixel RGB LEDs. 5x5mm and 1mm thick, with pins for data in, data out, power, and ground, these could fit in the neck, and only needed 3 pins total! But this was 6 strings x 22 frets x 4 pins per LED, making 528 solder points, for which i cut individual jumper wires and soldered every single one of them at least once. To this day, i think most of my lifetime's soldering took place in this project. Good news was that it worked! Bad news was that the solder joints were so fragile that i could not glue the fretboard in place without one or more pins de-soldering. So it was back to the drawing board again. but not for long though! All i had to do was buy a large sheet of copper clad PCB, draw the traces in a vector program, and draw the copper trace boundaries with a flatbed cnc router. The neopixels are already meant to be surface mounted, so i just needed soldering paste and a clothing iron that gets hot enough.",
+            "That was the solution that worked. I did have to buy a second guitar, since the fretboard was so thin on the first one that the frets were falling out. But things ran smoothly after solving this LED robustness problem. The arduino took analog input from the audio jack fine. the LEDs handled the power draw fine, since i made sure to get a battery bank that could handle it and learned how to use a transistor to safely wire power that the arduino couldnt handle. I do have feedback for what i would change though. 1) i would use a microcontroller with more",
+            ],
           "photos": [{ "caption": "[blade photo 3]" }, { "caption": "[blade photo 4]" }]
         },
         {
@@ -101,7 +158,7 @@
       ]
     },
     {
-      "id": "[PLACEHOLDER] parallax",
+      "id": "parallax",
       "title": "Head-Tracked Parallax Window",
       "tagline": "A phone screen that behaves like a window, using the front camera to track the viewer's eyes.",
       "tags": ["Computer vision", "Graphics", "Android"],
@@ -136,7 +193,7 @@
       ]
     },
     {
-      "id": "[PLACEHOLDER] desk-piano",
+      "id": "desk-piano",
       "title": "Projected Desk Piano",
       "tagline": "A projector and webcam turn the edge of a desk into a playable keyboard.",
       "tags": ["Computer vision", "Audio", "Python"],
@@ -169,7 +226,7 @@
       ]
     },
     {
-      "id": "[PLACEHOLDER] blade",
+      "id": "blade",
       "title": "Clay-Quenched Blade",
       "tagline": "Differential hardening for curvature (sori) and a visible temper line (hamon).",
       "tags": ["Materials", "Metalwork", "Heat treatment"],
@@ -211,7 +268,7 @@
       ]
     },
     {
-      "id": "[PLACEHOLDER] coaching",
+      "id": "coaching",
       "title": "High School Robotics Coaching",
       "tagline": "Co-coaching Salesian's robotics team since it was founded.",
       "tags": ["Robotics", "Teaching"],
@@ -287,7 +344,24 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .nav a, .nav button { text-decoration: none; padding: 6px 10px; border-radius: var(--radius); color: var(--ink-2); font-size: 15px; }
 .nav a:hover, .nav button:hover { color: var(--ink); background: var(--fill); }
 .nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); border-radius: 0; }
-@media (max-width: 560px) { .brand { display: none; } .nav { width: 100%; justify-content: space-between; } }
+.menu-btn { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: var(--radius); margin-right: -10px; }
+.menu-btn:hover { background: var(--fill); }
+.menu-btn .close-icon, .topbar.open .menu-btn .open-icon { display: none; }
+.topbar.open .menu-btn .close-icon { display: block; }
+
+/* Phones: the links fold into a drop-down panel under the bar */
+@media (max-width: 640px) {
+  .menu-btn { display: inline-flex; }
+  .nav {
+    display: none; position: absolute; top: var(--header-h); left: 0; right: 0;
+    flex-direction: column; gap: 0; padding: 4px 16px 12px;
+    background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 8px 16px rgba(0,0,0,.06);
+  }
+  .topbar.open .nav { display: flex; }
+  .nav a, .nav button { padding: 13px 4px; font-size: 17px; text-align: left; border-radius: 0; border-bottom: 1px solid var(--fill); }
+  .nav > :last-child { border-bottom: 0; }
+  .nav a[aria-current="page"] { box-shadow: none; font-weight: 600; }
+}
 
 main { padding: 40px 0 72px; }
 
@@ -313,7 +387,9 @@ main { padding: 40px 0 72px; }
   border: 1px solid var(--line); position: relative;
   background: repeating-linear-gradient(135deg, var(--fill) 0 8px, #e3e3e1 8px 16px);
 }
-.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo img, .photo video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo.video, .lb-inner .photo video { background: #000; }
+.lb-inner .photo img, .lb-inner .photo video { object-fit: contain; }
 .photo .ph { position: absolute; inset: auto 8px 8px auto; font: 500 10.5px var(--font-mono); letter-spacing: .08em; color: var(--ink-3); }
 .photo:hover { border-color: var(--ink-3); }
 figure { margin: 0; display: grid; gap: 6px; }
@@ -345,9 +421,17 @@ figcaption { font-size: 13px; color: var(--ink-2); line-height: 1.4; }
 .resume-top h1 { margin: 0; }
 .cv-section { margin-top: 36px; max-width: 820px; }
 .cv-section h2 { font-size: 13px; font-family: var(--font-mono); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 14px; }
-.cv-item { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 8px 0; }
+.cv-intro { max-width: 820px; display: grid; gap: 12px; margin-top: 20px; }
+.cv-intro .headline { font: 500 13px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.cv-intro p { color: var(--ink-2); max-width: 70ch; }
+.strengths { display: flex; flex-wrap: wrap; gap: 6px; }
+.cv-item { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 10px 0; }
+.cv-item + .cv-item { border-top: 1px solid var(--fill); }
 .cv-item .what { font-weight: 500; }
-.cv-item .detail { grid-column: 1 / -1; color: var(--ink-2); font-size: 15px; }
+.cv-item .org { grid-column: 1 / -1; color: var(--ink-2); font-size: 15px; }
+.cv-item .detail { grid-column: 1 / -1; color: var(--ink-2); font-size: 15px; margin-top: 4px; }
+.cv-item ul.detail { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+@media (max-width: 500px) { .cv-item { grid-template-columns: 1fr; } }
 .note { font-size: 14px; color: var(--ink-2); }
 
 /* ---------- Portfolio ---------- */
@@ -410,7 +494,11 @@ footer h2 { font: 500 12px var(--font-mono); letter-spacing: .1em; text-transfor
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="#home" id="brand"></a>
-    <nav class="nav" aria-label="Main">
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
+      <svg class="open-icon" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="close-icon" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="nav" id="main-nav" aria-label="Main">
       <a href="#home" data-view="home">Home</a>
       <a href="#portfolio" data-view="portfolio">Portfolio</a>
       <a href="#resume" data-view="resume">Resume</a>
@@ -441,8 +529,13 @@ const countWords = s => (String(s).match(/\S+/g) || []).length;
 const fmt = n => n.toLocaleString('en-US');
 const plural = (n, word) => `${fmt(n)} ${word}${n === 1 ? '' : 's'}`;
 
+// Ids become safe link names: "Desk Piano" -> "desk-piano".
+const slugify = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+DATA.featured = DATA.featured.map(slugify);
+
 // Precompute per-project photo lists and stats once.
 for (const p of DATA.projects) {
+  p.id = slugify(p.id);
   p.allPhotos = [...p.photos];
   p.words = countWords(p.title + ' ' + p.tagline);
   p.chapters.forEach((c, i) => {
@@ -485,18 +578,33 @@ function segmented(options, active, attrs, cls = '', label = '') {
     ).join('') + '</div>';
 }
 
+// Inner media for a photo or video. Videos are always muted.
+// mode: 'tile' (in a card), 'cover' (inside a link, never shows controls), 'lightbox'.
+function mediaHtml(ph, mode) {
+  if (ph.video) {
+    const src = esc(ph.video) + '#t=0.1';   // #t=0.1 shows the first frame before playing
+    const looping = mode === 'cover' || (mode === 'tile' && ph.autoplay);
+    const play = mode === 'lightbox' ? 'controls autoplay loop'
+               : looping ? 'autoplay loop' : 'controls preload="metadata"';
+    return `<video src="${src}" muted playsinline ${play} aria-label="${esc(ph.caption)}"></video>`;
+  }
+  if (ph.src) return `<img src="${esc(ph.src)}" alt="${esc(ph.caption)}">`;
+  return '<span class="ph">PHOTO</span>';
+}
+
 function photoTile(p, idx, withCaption = true) {
   const ph = p.allPhotos[idx];
-  const inner = ph.src ? `<img src="${esc(ph.src)}" alt="${esc(ph.caption)}">` : `<span class="ph">PHOTO</span>`;
-  const tile = `<button type="button" class="photo" data-action="photo" data-pid="${p.id}" data-idx="${idx}" aria-label="View photo: ${esc(ph.caption)}">${inner}</button>`;
+  // Videos play in place, so their tile is not a button (it would swallow the play controls).
+  const tile = ph.video
+    ? `<div class="photo video">${mediaHtml(ph, 'tile')}</div>`
+    : `<button type="button" class="photo" data-action="photo" data-pid="${p.id}" data-idx="${idx}" aria-label="View photo: ${esc(ph.caption)}">${mediaHtml(ph, 'tile')}</button>`;
   return withCaption ? `<figure>${tile}<figcaption>${esc(ph.caption)}</figcaption></figure>` : tile;
 }
 
 // Non-interactive cover, for use inside links (home cards).
 function coverImage(p) {
   const ph = p.photos[0];
-  return `<div class="photo" role="img" aria-label="${esc(ph.caption)}">${
-    ph.src ? `<img src="${esc(ph.src)}" alt="">` : '<span class="ph">PHOTO</span>'}</div>`;
+  return `<div class="photo" role="img" aria-label="${esc(ph.caption)}">${mediaHtml(ph, 'cover')}</div>`;
 }
 
 function gallery(p, start, count, cls = '') {
@@ -553,16 +661,24 @@ function renderAbout() {
 
 function renderResume() {
   const r = DATA.resume;
+  const detail = d => !d ? ''
+    : Array.isArray(d) ? `<ul class="detail">${d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`
+    : `<p class="detail">${esc(d)}</p>`;
   const sections = r.sections.map(s => `
     <section class="cv-section"><h2>${esc(s.title)}</h2>
       ${s.items.map(it => `<div class="cv-item">
-        <span class="what">${esc(it.what)}</span><span class="mono">${esc(it.when)}</span>
-        ${it.detail ? `<span class="detail">${esc(it.detail)}</span>` : ''}
+        ${it.what ? `<span class="what">${esc(it.what)}</span>` : ''}${it.when ? `<span class="mono">${esc(it.when)}</span>` : ''}
+        ${it.org ? `<span class="org">${esc(it.org)}</span>` : ''}
+        ${detail(it.detail)}
       </div>`).join('')}
     </section>`).join('');
   return `<section class="page">
     <div class="resume-top"><h1>Resume</h1><a class="btn" href="${esc(r.pdf)}">Download PDF</a></div>
-    <p class="note">On the live site, the PDF button links to your resume file.</p>
+    <div class="cv-intro">
+      <span class="headline">${esc(r.headline)}</span>
+      <p>${esc(r.summary)}</p>
+      <div class="strengths">${r.strengths.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    </div>
     ${sections}</section>`;
 }
 
@@ -630,10 +746,16 @@ function renderFooter() {
 const VIEWS = { home: renderHome, portfolio: renderPortfolio, about: renderAbout, resume: renderResume };
 const app = document.getElementById('app');
 
+// Some browsers ignore the muted attribute on inserted HTML; set it directly so autoplay is allowed.
+function muteVideos(root) {
+  root.querySelectorAll('video').forEach(v => { v.muted = true; if (v.autoplay) v.play().catch(() => {}); });
+}
+
 // Re-render, keeping the element the user clicked in the same place on screen.
 function render(anchorId) {
   const before = anchorId && document.getElementById(anchorId)?.getBoundingClientRect().top;
   app.innerHTML = VIEWS[state.view]();
+  muteVideos(app);
   document.querySelectorAll('.nav a').forEach(a => {
     if (a.dataset.view === state.view) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
@@ -705,12 +827,13 @@ function drawLightbox() {
   const ph = lb.p.allPhotos[lb.idx];
   const many = lb.p.allPhotos.length > 1;
   lb.el.innerHTML = `<div class="lb-inner">
-    <div class="photo">${ph.src ? `<img src="${esc(ph.src)}" alt="${esc(ph.caption)}">` : '<span class="ph">PHOTO</span>'}</div>
+    <div class="photo">${mediaHtml(ph, 'lightbox')}</div>
     <div class="lb-bar">
       <span class="cap">${esc(ph.caption)} <span class="mono" style="color:#bbb">· ${esc(lb.p.title)} · ${lb.idx + 1}/${lb.p.allPhotos.length}</span></span>
       ${many ? '<button type="button" data-lb="prev" aria-label="Previous photo">←</button><button type="button" data-lb="next" aria-label="Next photo">→</button>' : ''}
       <button type="button" data-lb="close">Close</button>
     </div></div>`;
+  muteVideos(lb.el);
 }
 function openLightbox(p, idx, from) {
   Object.assign(lb, { p, idx, returnFocus: from });
@@ -718,7 +841,7 @@ function openLightbox(p, idx, from) {
   lb.el.classList.add('open');
   lb.el.querySelector('[data-lb="close"]').focus();
 }
-function closeLightbox() { lb.el.classList.remove('open'); lb.returnFocus?.focus(); }
+function closeLightbox() { lb.el.classList.remove('open'); lb.el.innerHTML = ''; lb.returnFocus?.focus(); }
 function stepLightbox(d) { const n = lb.p.allPhotos.length; lb.idx = (lb.idx + d + n) % n; drawLightbox(); lb.el.querySelector('[data-lb="close"]').focus(); }
 
 lb.el.addEventListener('click', e => {
@@ -734,6 +857,21 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') stepLightbox(-1);
   if (e.key === 'ArrowRight') stepLightbox(1);
 });
+
+/* ============================================================
+   MOBILE MENU (closes after any choice, Escape, or a page change)
+   ============================================================ */
+const topbar = document.querySelector('.topbar');
+const menuBtn = document.getElementById('menu-btn');
+
+function setMenu(open) {
+  topbar.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+}
+menuBtn.addEventListener('click', () => setMenu(!topbar.classList.contains('open')));
+document.getElementById('main-nav').addEventListener('click', e => { if (e.target.closest('a, button')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+window.addEventListener('hashchange', () => setMenu(false));
 
 /* ============================================================
    START
