@@ -1,0 +1,15 @@
+#############################################################
+# KATANA ## KATANA ## KATANA ## KATANA ## KATANA ## KATANA ## 
+
+1) convey the situation: Goals at the Start
+	-concept exposure in materials science class
+	-dad's knifemaking hobby
+	-i wanted to see how my knowledge applied to real materials.
+2) convey procedures: Procedures
+	-started with 1/8" 1084 steel. looked up setpoints. bought hamon juice.
+	-try #2 with 1/8" 1084 steel. more care with setpoints (temp soak), clay thickness, and flatness of blade before quenching. 
+	-try #3 using 1/4" W2 steel. should i mention using Claude to inform process changes? took all the same care with setpoints, clay thickness. changed oil to water. built a quench tank. measured water temp before quenching. had to write down and coordinate various actions to carry out in quick succession.
+3) convey results: Results
+	-i am left with a 18" piece of steel with a rough grind and a nice curve. I should complete the finish grind and polish, and a hilt/handle. but i the curve is what i was after and i am satisfied to keep it in this unfinished state. If i did finish it though, I would make a red-ish wood handle with brass (or was it copper?) accent. If i was to do this again, I would do the rough grind closer to the final shape, and i would not sand or finish the tang after quenching at all, as per japanese tradition.
+d
+4) future: What next?
