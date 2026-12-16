@@ -113,28 +113,26 @@
     {
       "id": "differential-hardening",
       "title": "Differential Hardening of a Japanese-Style Blade",
-      "tagline": "clay quenched blade to achieve curvature, differential hardness, and a visible hamon line",
+      "tagline": "differential hardening for curvature, hardness, and a visible temper line",
       "tags": ["Material Science"],
       "photos": [{ "caption": "[blade photo 1]" }, { "caption": "[blade photo 2]" }],
       "chapters": [
         {
-          "title": "Why am I doing this?",
-          "summary": "One specific lecture day in Materials Science class at RIT introduced various concepts that have been applied to blade-making over the centuries. Years later, my dad got into knife-making as a hobby. I was excited to apply my studying-based knowledge to some real metal, and see if/where my understanding breaks down.",
+          "title": "XXX Concept and goals",
+          "summary": "XXX Turn any wall into a large display you control by pointing at it, with no touch surface or handheld device.",
           "body": [
-            "We were told about this lecture at the start of the semester. You don't want to miss the blades lecture! The professor was right about that. There were not a lot of classes in my mechanical engineering major where you learn about things that are new and completely unheard of. Heat transfer was hard and all, but we all know how heat should behave, because we have a lifetime of experience with it in the real world, and it doesn't contain much in the way of surprises. But materials don't seem to shoulder such responsibility, and manage to do a lot of unexpected things. In this case, it was the fact that a katana starts out straight, and gains its curvature from the quench. Not only that, but it curves downward toward the blade first, and then curves back up, ending with its signature shape. And not only that, but it does that for a reason that I find fascinating; the blade, exposed to the water, quenches first and turns into Martensite, which is hardened steel. It is hard because the atoms cool down so fast that they don't have time to arrange themselves in a crystal lattice, and they kinda just get locked into whatever position they fall. This doesn't leave a lot of room for.",
+            "XXX Large projected displays are usually driven with a mouse or a presenter remote, which separates the person from what they are pointing at. The goal was a general-purpose interface where pointing at the wall is the input.",
             "XXX Constraints: off-the-shelf webcams and a consumer projector, everything in Python, and a frame rate high enough that the cursor feels attached to the pointer. [Add your specific requirements and targets.]"
           ],
           "photos": []
         },
         {
-          "title": "LED Guitar",
-          "summary": "What if I figured out how to fit an individually addressable LED under each string and fret on a guitar, and made it light up to show the frequency spectrum of what you're playing? I could find no reason that this should be impossible, so I did it.",
+          "title": "XXX Stereo pointer tracking",
+          "summary": "XXX Two webcams see the pointer from different angles. Triangulating the two views gives its position and direction in 3D.",
           "body": [
-            "I came up with the idea after seeing 2 specific, unrelated things: a music video where the guitar's inlay lit up, and a video of a spectrum analyzer showing on an LED matrix. All I had to do was figure out how to fit the LEDs, and what guitar to use.",
-            "There are 6 strings and 22 frets. that's 132 LEDs. My first idea was to multiplex the LEDs, addressing the row and column to control them individually. that's 6 + 22 = 28 pins. I can find a microcontroller with enough pins to handle this if i use shift registers. but what does that do to the refresh rate? and how thick do these wires REALLY need to be? because there are 28 wires that have to go from the neck to the body, and that's quite a thick channel that i would need to cut out. And the guitar neck isn't just wood, theres a metal truss bar in there... I found a used Jackson guitar that had a neck that was attached by 4 bolts, and fretboard that was a different material from the neck. I could unbolt the neck, and use a clothing iron to melt the wood glue and a paint scraper to separate the fretboard from the neck. I measured and marked the hole locations, went to the school's machine shop and got help drilling the 132 holes.",
-            "I had the LEDs, and i could prototype this part without making further changes to the guitar. I wasn't a fan of this setup, and the project went back into limbo for a while. Then I discovered neopixel RGB LEDs. 5x5mm and 1mm thick, with pins for data in, data out, power, and ground, these could fit in the neck, and only needed 3 pins total! But this was 6 strings x 22 frets x 4 pins per LED, making 528 solder points, for which i cut individual jumper wires and soldered every single one of them at least once. To this day, i think most of my lifetime's soldering took place in this project. Good news was that it worked! Bad news was that the solder joints were so fragile that i could not glue the fretboard in place without one or more pins de-soldering. So it was back to the drawing board again. but not for long though! All i had to do was buy a large sheet of copper clad PCB, draw the traces in a vector program, and draw the copper trace boundaries with a flatbed cnc router. The neopixels are already meant to be surface mounted, so i just needed soldering paste and a clothing iron that gets hot enough.",
-            "That was the solution that worked. I did have to buy a second guitar, since the fretboard was so thin on the first one that the frets were falling out. But things ran smoothly after solving this LED robustness problem. The arduino took analog input from the audio jack fine. the LEDs handled the power draw fine, since i made sure to get a battery bank that could handle it and learned how to use a transistor to safely wire power that the arduino couldnt handle. I do have feedback for what i would change though. 1) i would use a microcontroller with more",
-            ],
+            "XXX Each camera detects the pointer in its own image. With both cameras calibrated, matching detections give two rays in space, and their closest point gives the pointer tip in 3D. Two points along the pointer give its direction.",
+            "XXX Intersecting that direction with the wall plane gives the spot being pointed at, which becomes the cursor. [Describe the detection method, filtering, and how you handled noise and occlusion.]"
+          ],
           "photos": [{ "caption": "[blade photo 3]" }, { "caption": "[blade photo 4]" }]
         },
         {
