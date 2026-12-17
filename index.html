@@ -118,40 +118,42 @@
       "photos": [{ "caption": "[blade photo 1]","src": "images/Japanese Blade/blade photo 1.png" }, { "caption": "[blade photo 2]","src": "images/Japanese Blade/blade photo 2.png" }],
       "chapters": [
         {
-          "title": "XXX Concept and goals",
-          "summary": "XXX Turn any wall into a large display you control by pointing at it, with no touch surface or handheld device.",
+          "title": "Goals at the Start",
+          "summary": "This was the perfect opportunity to apply my knowledge of materials science in the real world, and spend quality time with my dad.",
           "body": [
-            "XXX Large projected displays are usually driven with a mouse or a presenter remote, which separates the person from what they are pointing at. The goal was a general-purpose interface where pointing at the wall is the input.",
-            "XXX Constraints: off-the-shelf webcams and a consumer projector, everything in Python, and a frame rate high enough that the cursor feels attached to the pointer. [Add your specific requirements and targets.]"
+            "In materials science class at RIT, we were told there would be one lecture at the end of the semester where we learn about various bladesmithing techniques throughout history. The professor said that we would not want to miss it, and she was right.",
+            "About 10 years later, my dad got into knifemaking as a hobby, acquiring various machines, jigs, materials, and books.",
+            "With all of this machinery and steel at my disposal, I didn't just want to make a normal knife, i wanted to pick something i knew would be hard. Quenching a blade to make it curve, like i saw in the Blades lecture seemed like the perfect project. It looked simple, just get some clay and make sure the blade cools fast while the spine cools slowly, right? I am wise enough to know not to assume that it is ever that simple. I was excited to learn whatever is in the gap between what i know about materials science and the real behavior of steel bending from a differential quench."
           ],
           "photos": []
         },
         {
-          "title": "XXX Stereo pointer tracking",
+          "title": "Procedures",
           "summary": "XXX Two webcams see the pointer from different angles. Triangulating the two views gives its position and direction in 3D.",
           "body": [
-            "XXX Each camera detects the pointer in its own image. With both cameras calibrated, matching detections give two rays in space, and their closest point gives the pointer tip in 3D. Two points along the pointer give its direction.",
-            "XXX Intersecting that direction with the wall plane gives the spot being pointed at, which becomes the cursor. [Describe the detection method, filtering, and how you handled noise and occlusion.]"
+            "In materials science class at RIT, we were told there would be one lecture at the end of the semester where we learn about various bladesmithing techniques throughout history. The professor said that we would not want to miss it, and she was right.",
+            "About 10 years later, my dad got into knifemaking as a hobby, acquiring various machines, jigs, materials, and books.",
+            "With all of this machinery and steel at my disposal, I didn't just want to make a normal knife, i wanted to pick something i knew would be hard. Quenching a blade to make it curve, like i saw in the Blades lecture seemed like the perfect project. It looked simple, just get some clay and make sure the blade cools fast while the spine cools slowly, right? I am wise enough to know not to assume that it is ever that simple. I was excited to learn whatever is in the gap between what i know about materials science and the real behavior of steel bending from a differential quench."
           ],
-          "photos": [{ "caption": "[blade photo 3]", "src": "images/Japanese Blade/blade photo 3.png" }, { "caption": "[blade photo 4]", "src": "images/Japanese Blade/blade photo 4.png" }]
+          "photos": [{ "caption": "[the raw blank]","src": "images/Japanese Blade/blade photo 1.png" }, { "caption": "[rough grind]","src": "images/Japanese Blade/blade photo 2.png" }, { "caption": "[blade photo 3]", "src": "images/Japanese Blade/blade photo 3.png" }, { "caption": "[blade photo 4]", "src": "images/Japanese Blade/blade photo 4.png" }, { "caption": "[clay blade]", "src": "images/Japanese Blade/clay blade.jpg"}, { "caption": "[quench]", "src": "images/Japanese Blade/quench.mp4"}, { "caption": "[blade photo 5]", "src": "images/Japanese Blade/blade photo 5.png" }]
         },
         {
-          "title": "xxx Calibrating cameras to the projector",
+          "title": "Results",
           "summary": "xxx A calibration step maps the wall plane into projector pixels, so the cursor lands where the user points.",
           "body": [
             "xxx The projector displays known targets on the wall. Locating them in both cameras ties camera space to projector pixels and defines the wall plane.",
             "xxx [Explain the calibration routine, how long it takes, and how well it holds up when the rig is bumped.]"
           ],
-          "photos": [{ "caption": "[blade photo 5]", "src": "images/Japanese Blade/blade photo 5.png" }]
+          "photos": [{ "caption": "[blade photo 6]", "src": "images/Japanese Blade/blade photo 6.png" }]
         },
         {
-          "title": "xxx Interface and results",
-          "summary": "xxx A fullscreen pygame interface responds to the tracked pointer. [Add accuracy and latency results.]",
+          "title": "What's next?",
+          "summary": "The real friends are the materials science concepts we experienced along the way.",
           "body": [
             "xxx The interface is drawn fullscreen in pygame and sent through the projector. [Describe how selection works, e.g. dwell or gesture.]",
             "xxx [Add measured pointing accuracy, latency, and what you would change in a second version.]"
           ],
-          "photos": [{ "caption": "[blade photo 6]", "src": "images/Japanese Blade/blade photo 6.png" }]
+          "photos": []
         }
       ]
     },
