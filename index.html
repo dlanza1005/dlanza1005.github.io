@@ -280,7 +280,7 @@
     {
       "id": "coaching",
       "title": "High School Robotics Coaching",
-      "tagline": "I havent written this project summary but im leaving this hear as a reminder. Placeholder text by Claude is not incorrect but not my own writing.",
+      "tagline": "...",
       "tags": ["Robotics", "Teaching"],
       "photos": [{ "caption": "CAPTION OF PHOTO" }],
       "chapters": [
@@ -473,8 +473,9 @@ figcaption { font-size: 13px; color: var(--ink-2); line-height: 1.4; }
 .c-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
 .c-num { font: 500 12px var(--font-mono); color: var(--ink-3); width: 2.5ch; }
 .c-title { font-size: 17px; font-weight: 500; flex: 1 1 240px; }
-.c-summary { color: var(--ink-2); max-width: 68ch; padding-left: calc(2.5ch + 14px); }
+.c-summary { color: var(--ink-3); font-style: italic; max-width: 68ch; padding-left: calc(2.5ch + 14px); }
 .c-body { display: grid; gap: 12px; max-width: 68ch; padding-left: calc(2.5ch + 14px); }
+.c-body ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
 .chapter .gallery { padding-left: calc(2.5ch + 14px); }
 @media (max-width: 600px) { .c-summary, .c-body, .chapter .gallery { padding-left: 0; } }
 .empty { padding: 32px; text-align: center; color: var(--ink-2); }
@@ -552,7 +553,7 @@ for (const p of DATA.projects) {
     c.index = i;
     c.photoOffset = p.allPhotos.length;
     p.allPhotos.push(...c.photos);
-    c.words = countWords([c.title, c.summary, ...c.body].join(' '));
+    c.words = countWords([c.title, c.summary, ...c.body.flat()].join(' '));
     p.words += c.words;
   });
   p.minutes = Math.max(1, Math.round(p.words / WORDS_PER_MIN));
@@ -683,7 +684,7 @@ function renderResume() {
       </div>`).join('')}
     </section>`).join('');
   return `<section class="page">
-    <div class="resume-top"><h1>Resume</h1><a class="btn" href="${esc(r.pdf)}">Download PDF</a></div>
+    <div class="resume-top"><h1>Resume</h1></div>
     <div class="cv-intro">
       <span class="headline">${esc(r.headline)}</span>
       <p>${esc(r.summary)}</p>
@@ -692,6 +693,11 @@ function renderResume() {
     ${sections}</section>`;
 }
 
+// A body item is a paragraph string, or a list of strings shown as bullets.
+const bodyBlock = t => Array.isArray(t)
+  ? `<ul>${t.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`
+  : `<p>${esc(t)}</p>`;
+
 function renderChapter(p, c, card) {
   return `<li class="chapter" id="p-${p.id}-c${c.index + 1}">
     <div class="c-head">
@@ -699,9 +705,9 @@ function renderChapter(p, c, card) {
       <h3 class="c-title">${esc(c.title)}</h3>
       <span class="mono">${plural(c.words, 'word')}${c.photos.length ? ' · ' + plural(c.photos.length, 'photo') : ''}</span>
     </div>
-    <p class="c-summary">${esc(c.summary)}</p>
-    ${card.level === 2 ? `<div class="c-body">${c.body.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}
-    ${card.photos ? gallery(p, c.photoOffset, c.photos.length) : ''}
+    ${card.level >= 1 ? `<p class="c-summary">${esc(c.summary)}</p>` : ''}
+    ${card.level === 2 ? `<div class="c-body">${c.body.map(bodyBlock).join('')}</div>` : ''}
+    ${card.photos && card.level >= 1 ? gallery(p, c.photoOffset, c.photos.length) : ''}
   </li>`;
 }
 
@@ -725,7 +731,7 @@ function renderProject(p) {
       </div>
     </div>
     ${photoBlock}
-    ${card.level >= 1 ? `<ol class="chapters">${p.chapters.map(c => renderChapter(p, c, card)).join('')}</ol>` : ''}
+    <ol class="chapters">${p.chapters.map(c => renderChapter(p, c, card)).join('')}</ol>
   </article>`;
 }
 
